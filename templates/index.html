@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Disease Diagnostic Expert System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Crop Disease Diagnostic Expert System</h1>
+            <p>Intelligent diagnosis for maize and bean diseases</p>
+        </header>
+
+        <div class="diagnosis-form">
+            <div class="form-section">
+                <h3>1. Select Crop Type</h3>
+                <div class="crop-selection">
+                    <button type="button" class="crop-btn" data-crop="maize">Maize</button>
+                    <button type="button" class="crop-btn" data-crop="beans">Beans</button>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>2. Select Symptoms</h3>
+                <div id="symptoms-container" class="symptoms-grid">
+                    <!-- Symptoms will be loaded here based on crop selection -->
+                    <p class="instruction">Please select a crop type first</p>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>3. Weather Conditions</h3>
+                <div class="weather-grid">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="weather" value="humid_weather"> Humid Weather
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="weather" value="dry_weather"> Dry Weather
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="weather" value="wet_weather"> Recent Rain
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="weather" value="hot_weather"> Hot Temperature
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <button id="diagnose-btn" class="diagnose-button">Diagnose Disease</button>
+            </div>
+        </div>
+
+        <div id="results" class="results-container" style="display: none;">
+            <!-- Results will be displayed here -->
+        </div>
+
+        <footer>
+            <p>This system supports - not replaces - agricultural experts</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
